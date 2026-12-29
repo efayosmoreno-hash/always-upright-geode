@@ -1,0 +1,66 @@
+{
+    "geode": "6.2.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "efayosmoreno.fps-boost",
+    "name": "FPS Boost",
+    "version": "v1.0.0",
+    "developer": "efayosmoreno-hash",
+    "description": "Cuts heavy visual effects to reduce lag",
+    "tags": [
+        "performance"
+    ],
+    "settings": {
+        "particles": {
+            "type": "int",
+            "name": "Particle amount (%)",
+            "description": "0 hides all particles. Applies to particles created from now on.",
+            "default": 25,
+            "min": 0,
+            "max": 100,
+            "control": {
+                "slider": true
+            }
+        },
+        "no-shaders": {
+            "type": "bool",
+            "name": "Disable shaders",
+            "description": "Ignores shader triggers. Big gain on effect-heavy levels.",
+            "default": true
+        },
+        "no-glow": {
+            "type": "bool",
+            "name": "Disable glow",
+            "description": "Removes object glow. Applies when you enter a level.",
+            "default": true
+        },
+        "force-ldm": {
+            "type": "bool",
+            "name": "Force Low Detail Mode",
+            "description": "Uses LDM on levels that support it. Applies when you enter a level.",
+            "default": true
+        },
+        "no-circles": {
+            "type": "bool",
+            "name": "Disable circle effects",
+            "description": "Hides the expanding circles from orbs, pads and portals.",
+            "default": true
+        },
+        "no-shine": {
+            "type": "bool",
+            "name": "Disable shine effects",
+            "description": "Skips object shine animations.",
+            "default": true
+        },
+        "no-trail": {
+            "type": "bool",
+            "name": "Disable player trail",
+            "description": "Hides the motion trail. The wave trail is kept.",
+            "default": false
+        }
+    }
+}
