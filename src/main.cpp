@@ -15,11 +15,17 @@ namespace cfg {
     bool noShaders, noGlow, forceLDM, noCircles, noShine, noTrail;
 }
 
-template <class T>
-static void bindSetting(char const* key, T& target) {
-    target = static_cast<T>(Mod::get()->getSettingValue<std::conditional_t<std::is_same_v<T, bool>, bool, int64_t>>(key));
-    listenForSettingChanges<std::conditional_t<std::is_same_v<T, bool>, bool, int64_t>>(key, [&target](auto value) {
-        target = static_cast<T>(value);
+static void bindSetting(char const* key, bool& target) {
+    target = Mod::get()->getSettingValue<bool>(key);
+    listenForSettingChanges<bool>(key, [&target](bool value) {
+        target = value;
+    });
+}
+
+static void bindSetting(char const* key, int& target) {
+    target = static_cast<int>(Mod::get()->getSettingValue<int64_t>(key));
+    listenForSettingChanges<int64_t>(key, [&target](int64_t value) {
+        target = static_cast<int>(value);
     });
 }
 
@@ -69,7 +75,7 @@ class $modify(CCCircleWave) {
 };
 
 class $modify(GameObject) {
-    void addGlow(gd::string frame) {
+    void addGlow(std::string frame) {
         if (cfg::noGlow && !inEditor()) return;
         GameObject::addGlow(frame);
     }
